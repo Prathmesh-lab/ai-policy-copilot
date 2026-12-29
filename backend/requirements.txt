@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+pydantic-settings
+python-dotenv
+openai
+sqlalchemy
+psycopg[binary]
+pgvector
