@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     OPENAI_API_KEY: str
     OPENAI_CHAT_MODEL: str = "gpt-6.2-sol"
+    NEON_DIRECT_DATABASE_URL: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

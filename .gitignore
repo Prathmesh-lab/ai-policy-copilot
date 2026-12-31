@@ -73,3 +73,15 @@ backend/.env*
 
 # Python environment
 backend/.venv/
+# Local database backups
+backend/backups/
+
+# Local deployment and diagnostic scripts
+backend/test_neon_connection.py
+backend/tests/check_neon_data.py
+backend/tests/check_reranker_memory.py
+backend/tests/restore_to_neon.py
+backend/tests/test_direct_neon.py
+backend/tests/test_neon_connection.py
+backend/tests/test_neon_tables.py
+backend/tests/verify_neon_embeddings.py

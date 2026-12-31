@@ -1,10 +1,17 @@
-from sentence_transformers import CrossEncoder
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def get_reranker():
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(RERANKER_MODEL)
+
 
 # Model Configuration
 RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
-# Load the model once when this module is initialized
-reranker = CrossEncoder(RERANKER_MODEL)
+# Model is loaded lazily and cached after the first use.
 
 
 def rerank_chunks(
@@ -22,7 +29,7 @@ def rerank_chunks(
     pairs = [(query, chunk["content"]) for chunk in chunks]
 
     # Calculate relevence Score.
-    scores = reranker.predict(pairs)
+    scores = get_reranker().predict(pairs)
 
     # attach scores to corresponding chunks.
     ranked_chunks = []
